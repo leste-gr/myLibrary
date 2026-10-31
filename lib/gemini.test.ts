@@ -29,7 +29,7 @@ test("first Serper image is classified as a book before saving",async()=>{
   const fetched:string[]=[];
   const result=await discoverGeminiCover({title:"A book",author:"Author",language:"en"},{
     search:async()=>[0,1].map(i=>({url:`https://publisher.example/${i}.jpg`,source:"https://publisher.example/book",label:"Book"})),
-    classify:async()=>true,
+    generate:async()=>reply({isBookOrCover:true}),
     resource:async url=>{fetched.push(String(url));return {bytes:Uint8Array.from(image).buffer,contentType:"image/jpeg",finalUrl:String(url)};},
   });
   assert.equal(result.coverUrl,"https://publisher.example/0.jpg");assert.equal(result.notes,"First image classified as a book or cover selected.");
@@ -58,12 +58,12 @@ test("missing author placeholders stay out of cover queries",async()=>{
 test("non-book image is rejected without selecting a later image",async()=>{
  const image=await sharp({create:{width:20,height:30,channels:3,background:"white"}}).jpeg().toBuffer();
  let classified=0;
- const result=await discoverGeminiCover({title:"Book",author:"Author",language:"en"},{search:async()=>[{url:"https://example.com/image.jpg",source:"https://example.com/book",label:"Book"}],resource:async url=>({bytes:Uint8Array.from(image).buffer,contentType:"image/jpeg",finalUrl:String(url)}),classify:async()=>{classified++;return false;}});
+ const result=await discoverGeminiCover({title:"Book",author:"Author",language:"en"},{search:async()=>[{url:"https://example.com/image.jpg",source:"https://example.com/book",label:"Book"}],resource:async url=>({bytes:Uint8Array.from(image).buffer,contentType:"image/jpeg",finalUrl:String(url)}),generate:async()=>{classified++;return reply({isBookOrCover:false});}});
  assert.equal(result.coverUrl,null);assert.equal(classified,1);
 });
 
 test("uses the first positively classified image in search order",async()=>{
  const image=await sharp({create:{width:20,height:30,channels:3,background:"white"}}).jpeg().toBuffer();let calls=0;const fetched:string[]=[];
- const result=await discoverGeminiCover({title:"Book",author:"Author",language:"en"},{search:async()=>[0,1,2].map(i=>({url:`https://example.com/${i}.jpg`,source:"https://example.com/book",label:"Book"})),resource:async url=>{fetched.push(String(url));return {bytes:Uint8Array.from(image).buffer,contentType:"image/jpeg",finalUrl:String(url)};},classify:async()=>++calls===2});
+ const result=await discoverGeminiCover({title:"Book",author:"Author",language:"en"},{search:async()=>[0,1,2].map(i=>({url:`https://example.com/${i}.jpg`,source:"https://example.com/book",label:"Book"})),resource:async url=>{fetched.push(String(url));return {bytes:Uint8Array.from(image).buffer,contentType:"image/jpeg",finalUrl:String(url)};},generate:async()=>reply({isBookOrCover:++calls===2})});
  assert.equal(result.coverUrl,"https://example.com/1.jpg");assert.equal(calls,2);assert.equal(fetched.length,2);
 });
