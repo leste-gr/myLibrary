@@ -5,8 +5,8 @@ import { useTranslations } from "./language-provider";
 import { changeReadingStatus } from "@/lib/reading-status-client";
 import { isReadingStatus, type ReadingStatus as Status } from "@/lib/reading-status";
 
-export function BookReadingStatus({ slug, legacyId, title, status, canEdit, disabled = false, onSaved }: {
-  slug: string; legacyId: string; title: string; status: Status; canEdit: boolean; disabled?: boolean; onSaved?: (status: Status) => void;
+export function BookReadingStatus({ slug, legacyId, title, status, canEdit, disabled = false, hideLabel = false, onSaved }: {
+  slug: string; legacyId: string; title: string; status: Status; canEdit: boolean; disabled?: boolean; hideLabel?: boolean; onSaved?: (status: Status) => void;
 }) {
   const t = useTranslations();
   const [current, setCurrent] = useState(status);
@@ -17,7 +17,7 @@ export function BookReadingStatus({ slug, legacyId, title, status, canEdit, disa
   if (!canEdit) return <div className="book-reading-state"><span className={`reading-badge reading-badge-${current}`}>{label}</span></div>;
   const id = `reading-status-${slug}-${legacyId}`;
   return <div className="book-reading-state">
-    <label htmlFor={id}>{t("Reading status")}</label>
+    {!hideLabel && <label htmlFor={id}>{t("Reading status")}</label>}
     <select id={id} aria-label={t("Reading status for {0}", [title])} aria-describedby={error ? `${id}-error` : undefined}
       className={`reading-select reading-badge-${current}`} value={current} disabled={pending || disabled} onChange={event => {
         const next = event.target.value;
