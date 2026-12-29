@@ -12,4 +12,4 @@ export const getCachedPublicCollection = unstable_cache(getPublicCollection,
 export const getCachedPublicCatalogue = unstable_cache(getPublicCatalogue,
   ["public-collection-books-v3-category-tags", publicDataset], { revalidate: 30 });
 export const getCachedPublicCollectionPreview = unstable_cache(getPublicCollectionPreview,
-  ["public-collection-preview-v1", publicDataset], { revalidate: 30 });
+  ["public-collection-preview-v2-featured", publicDataset], { revalidate: 30 });

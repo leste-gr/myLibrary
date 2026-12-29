@@ -553,5 +553,30 @@ test("real migrations enforce private drafts, owner confirmation, idempotency an
     await db.exec("set role anon");
     assert.deepEqual((await db.query<{categories:string[]}>("select categories from public.public_catalogue where legacy_id=$1",[taggedList.books[0].id])).rows[0].categories,["Fantasy","Tabletop Roleplaying"]);
     await assert.rejects(()=>db.query("update public.copies set categories=array['Horror'] where id=$1",[tagCopy.id]),/permission denied/);
+    // Collection covers are ordered physical copies scoped to the collection.
+    const featuredOrder = async () => (await db.query<{legacy_id:string}>(
+      "select legacy_id from public.public_catalogue where collection_id=$1 order by preview_rank nulls last, display_order, legacy_id limit 3",
+      [coverCollection])).rows.map(row=>row.legacy_id);
+    assert.deepEqual(await featuredOrder(), ["cover-repair-0","cover-repair-1","cover-repair-2"]);
+    const selectCovers = async (ids:string[]) => db.query(
+      "update public.collections set featured_cover_ids=$1::uuid[] where id=$2 returning id", [ids,coverCollection]);
+    await claims(alice);
+    assert.equal((await selectCovers([coverIds[2],coverIds[0]])).rows.length,1);
+    await assert.rejects(()=>selectCovers([coverIds[0],coverIds[0]]),/distinct published books/);
+    await assert.rejects(()=>selectCovers([secondOwner.copyId]),/distinct published books/);
+    await assert.rejects(()=>selectCovers([...coverIds, tagCopy.id]),/distinct published books/);
+    await claims(bob);
+    assert.equal((await selectCovers([])).rows.length,0,"non-owners cannot clear another collection");
+    await db.exec("reset role; set role anon");
+    assert.deepEqual(await featuredOrder(),["cover-repair-2","cover-repair-0","cover-repair-1"]);
+    await assert.rejects(()=>selectCovers([]),/permission denied/);
+    await db.exec("reset role");
+    await db.query("delete from public.copies where id=$1",[coverIds[2]]);
+    await db.exec("set role anon");
+    assert.deepEqual(await featuredOrder(),["cover-repair-0","cover-repair-1"],"removed covers fall back without exposing other collections");
+    await claims(alice);
+    await selectCovers([]);
+    assert.deepEqual(await featuredOrder(),["cover-repair-0","cover-repair-1"]);
+
   } finally { await db.close(); }
 });

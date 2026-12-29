@@ -99,7 +99,8 @@ export async function getPublicCollectionPreview(slug: string) {
   const { data, error } = await publicClient().from("public_catalogue")
     .select("legacy_id,title,cover_url")
     .eq("collection_slug", slug).not("cover_url", "is", null)
-    .neq("cover_url", "").order("display_order", { ascending: true }).limit(3);
+    .neq("cover_url", "").order("preview_rank", { ascending: true, nullsFirst: false })
+    .order("display_order", { ascending: true }).order("legacy_id", { ascending: true }).limit(3);
   if (error) throw new Error("Unable to load collection preview.", { cause: error });
   return data ?? [];
 }
