@@ -86,13 +86,13 @@ export function ShelfieReview({ userId, collections, initialDraft, initialPayloa
   return <div className="genai-import-flow">
     {!initialDraft && !initialPayload && <>
       <section className="genai-step">
-        <span className="step-number">1</span><h2>{t("Read the photo in your own AI chat")}</h2>
+        <span className="import-step-label">{t("Step {0}", [1])}</span><h3>{t("Read the photo in your own AI chat")}</h3>
         <p>{t("Upload the photo there and send the prompt. Recognition uses your own AI account.")}</p>
         <button className="secondary-button" type="button" onClick={copyPrompt}>{copied ? t("Prompt copied") : t("Copy prompt")}</button>
         <details className="import-disclosure"><summary>{t("View prompt")}</summary><textarea className="prompt-box" readOnly value={SHELFIE_GENAI_PROMPT} rows={10} aria-label={t("Book extraction prompt")} /></details>
       </section>
       <section className="genai-step">
-        <span className="step-number">2</span><h2>{t("Bring the response here")}</h2><p>{t("Paste the chat's JSON response. You can review and correct the books before adding them.")}</p>
+        <span className="import-step-label">{t("Step {0}", [2])}</span><h3>{t("Bring the response here")}</h3><p>{t("Paste the chat's JSON response. You can review and correct the books before adding them.")}</p>
         <div className="import-modes" aria-label={t("Import method")}>
           <button type="button" aria-pressed={mode === "paste"} onClick={() => setMode("paste")}>{t("Paste response")}</button>
           <button type="button" aria-pressed={mode === "file"} onClick={() => setMode("file")}>{t("JSON file")}</button>

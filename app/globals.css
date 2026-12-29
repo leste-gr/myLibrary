@@ -300,3 +300,11 @@ body:has(.directory-shell) .account-menu{background:transparent}
 .featured-cover-option:disabled{opacity:.55;cursor:not-allowed}
 .featured-cover-number{margin-left:auto;align-self:flex-start;border-radius:20px;padding:2px 7px;background:#263e34;color:white}
 @media(max-width:480px){.featured-cover-picker{padding:10px}.featured-cover-preview{padding-inline:6px;gap:5px}.featured-cover-preview img,.featured-cover-preview .preview-placeholder{width:calc((100% - 10px)/3);min-width:0}.featured-cover-options{max-height:340px}}
+.import-shortcuts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:24px}
+.import-shortcuts a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;text-underline-offset:4px}
+.import-option{scroll-margin-top:20px;border-radius:8px;overflow-wrap:anywhere}
+.import-option>.eyebrow,.genai-step .import-step-label{display:block;color:var(--wine);font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.experimental-tag{display:inline-block;vertical-align:middle;border-radius:20px;padding:4px 10px;background:#f5e4b7;color:#614210;font:700 12px var(--sans)}
+.import-option .draft-inbox{margin:24px 0 0}
+.genai-step .import-step-label+h3{margin:0 0 10px;font:500 21px/1.35 var(--serif)}
+@media(max-width:600px){.assistant-callout.import-option{padding:16px}.import-option .genai-step{padding:14px}.import-shortcuts{display:grid;gap:4px}}

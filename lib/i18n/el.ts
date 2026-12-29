@@ -1,5 +1,11 @@
 // Interface translations only. Book and collection data retain their original language.
 export const el: Record<string, string> = {
+  "Choose one of three ways to import your books.": "Διάλεξε έναν από τους τρεις τρόπους εισαγωγής βιβλίων.",
+  "Import options": "Επιλογές εισαγωγής",
+  "Option {0}": "Επιλογή {0}",
+  "Step {0}": "Βήμα {0}",
+  "Copy and paste from your AI chat": "Αντιγραφή και επικόλληση από τη συνομιλία σου με AI",
+  "Experimental": "Πειραματικό",
   "Featured collection covers": "Προβεβλημένα εξώφυλλα συλλογής",
   "Choose up to three books in the order you want their covers to appear. Empty spots use the automatic covers.": "Επίλεξε έως τρία βιβλία με τη σειρά που θέλεις να εμφανίζονται τα εξώφυλλα. Τα κενά συμπληρώνονται αυτόματα.",
   "Collection card preview": "Προεπισκόπηση κάρτας συλλογής",
