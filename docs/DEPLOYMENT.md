@@ -234,3 +234,11 @@ The default uses current Flash inference with public search tools, rather than
 Google's separately billed search-grounding tool. Google now restricts Gemini 2.5
 Flash to previously active projects. New projects should use a current model;
 free inference availability and quotas still depend on Google's project eligibility.
+
+Featured collection covers: apply `202610290048_collection_featured_covers.sql`
+before deploying the application. Collections retain up to three ordered copy IDs;
+only the owner can save the selection and the database rejects foreign, unpublished,
+or duplicate copies. Existing collections retain automatic shelf-order previews.
+In **Edit collection**, select covers, rearrange or remove them, then save. Unfilled
+slots and removed books use ordinary shelf order. Updated book cover images appear
+without reselection. No existing book data is modified by migration.

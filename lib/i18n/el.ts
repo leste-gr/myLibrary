@@ -1,5 +1,18 @@
 // Interface translations only. Book and collection data retain their original language.
 export const el: Record<string, string> = {
+  "Featured collection covers": "Προβεβλημένα εξώφυλλα συλλογής",
+  "Choose up to three books in the order you want their covers to appear. Empty spots use the automatic covers.": "Επίλεξε έως τρία βιβλία με τη σειρά που θέλεις να εμφανίζονται τα εξώφυλλα. Τα κενά συμπληρώνονται αυτόματα.",
+  "Collection card preview": "Προεπισκόπηση κάρτας συλλογής",
+  "{0} of 3 covers selected": "Επιλέχθηκαν {0} από 3 εξώφυλλα",
+  "Use automatic covers": "Αυτόματη επιλογή εξωφύλλων",
+  "Move {0} earlier": "Μετακίνηση του {0} πιο μπροστά",
+  "Remove {0} from featured covers": "Αφαίρεση του {0} από τα προβεβλημένα εξώφυλλα",
+  "Find books for featured covers": "Βρες βιβλία για τα προβεβλημένα εξώφυλλα",
+  "Search title or author": "Αναζήτηση τίτλου ή συγγραφέα",
+  "Choose featured covers": "Επιλογή προβεβλημένων εξωφύλλων",
+  "No matching books.": "Δεν βρέθηκαν βιβλία.",
+  "Choose up to three distinct books from this collection.": "Επίλεξε έως τρία διαφορετικά βιβλία από αυτή τη συλλογή.",
+
   "Gemini returned an invalid cover response. Please retry this book.": "Το Gemini επέστρεψε μη έγκυρη απάντηση εξωφύλλου. Δοκίμασε ξανά για αυτό το βιβλίο.",
   "The configured Gemini model is unavailable. Update GEMINI_MODEL in Vercel.": "Το επιλεγμένο μοντέλο Gemini δεν είναι διαθέσιμο. Ενημέρωσε το GEMINI_MODEL στο Vercel.",
   "Google rejected the Gemini API key or project access. Check the key restrictions and enable the Generative Language API.": "Η Google απέρριψε το κλειδί Gemini API ή την πρόσβαση στο έργο. Έλεγξε τους περιορισμούς του κλειδιού και ενεργοποίησε το Generative Language API.",
